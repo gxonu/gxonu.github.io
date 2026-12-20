@@ -1,20 +1,39 @@
-/* Selected / All filter for long lists (Awards, Projects) and a clearer Experience toggle */
+/* Selected / All filter for long lists (Awards, Projects): same type and underline as the nav links */
 .filterable{position:relative}
 .list-filter{display:none}
-.js .list-filter{display:inline-flex;position:absolute;top:2px;right:0;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-.list-filter button{font:500 12.5px/1 'Inter',system-ui,sans-serif;color:var(--muted);background:none;border:0;border-radius:999px;padding:7px 13px;cursor:pointer;transition:background-color .15s ease,color .15s ease}
-.list-filter button .count{color:var(--faint);font-variant-numeric:tabular-nums}
+.js .list-filter{display:flex;gap:20px;position:absolute;top:6px;right:0}
+.list-filter button{position:relative;padding:0 0 3px;border:0;background:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.04em;color:var(--muted);transition:color .15s ease}
+.list-filter button .count{color:var(--faint)}
+.list-filter button::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;border-radius:1px;background:linear-gradient(90deg,var(--noise),var(--accent));transition:width .22s ease}
 .list-filter button:hover{color:var(--accent)}
-.list-filter button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.list-filter button[aria-pressed="true"] .count{color:#ffffffb8}
-.list-filter button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.list-filter button:hover::after,.list-filter button[aria-pressed="true"]::after{width:100%}
+.list-filter button[aria-pressed="true"]{color:var(--ink)}
+.list-filter button[aria-pressed="true"] .count{color:var(--muted)}
+.list-filter button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 .js .filterable[data-view="selected"] .is-extra{display:none}
 @media(max-width:600px){.js .list-filter{position:static;margin-top:14px}}
 
-body.version-b .xp-toggle{display:flex;width:fit-content;margin:2px auto 18px;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:500 12.5px/1 'Inter',system-ui,sans-serif;letter-spacing:.01em;text-transform:none}
-body.version-b .xp-toggle:hover{border-color:var(--accent);color:var(--accent)}
-body.version-b .xp-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Experience toggle: nav-link type, centered between the logo row and the card edge */
+body.version-b .xp-toggle{display:flex;width:100%;margin:0;padding:14px 0 15px;border:0;background:none;color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.04em;text-transform:none}
+body.version-b .xp-toggle:hover{color:var(--accent)}
+body.version-b .xp-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:6px}
+
+/* Project cards: thumbnail starts on the first text line and every thumbnail uses one 16:9 box */
+body.version-b .project-visual{align-self:start;padding-top:20px}
+body.version-b .project-visual .project-image{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#fff}
+body.version-b .project-visual .project-image img,body.version-b .project-visual .project-image video{width:100%;height:100%;max-height:none;object-fit:contain}
 
 /* Publications: under-review entries sit in the same list with a neutral badge */
 #publications .publication + .year-label{margin-top:28px}
 #publications .ongoing-publication .research-status{margin:10px 0 0;color:#5d6470;background:#f4f4f1;border-color:#e2e1dc}
+
+/* Evidence links as text (Code / Slides / Certificate), in the nav-link type */
+.text-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:8px 0 0;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.02em;line-height:1.6;color:var(--muted)}
+.text-links a{position:relative;color:var(--accent);text-decoration:none}
+.text-links a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;opacity:.3;transition:opacity .15s ease}
+.text-links a:hover{text-decoration:none}
+.text-links a:hover::after{opacity:1}
+.text-links .sep{color:var(--faint)}
+.text-links .links-label{color:var(--muted)}
+#publications .text-links{margin-top:10px}
+.award-main .text-links{margin-top:5px}
