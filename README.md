@@ -10,5 +10,5 @@ Static HTML, CSS and JavaScript. GitHub Pages publishes the repository root from
 - `assets/`: images, stylesheets, script, CV and public supporting documents.
 - `.nojekyll`: serve the static files directly.
 
-The publication under review uses a general topic title and the approved representative figure. Project Page, arXiv and Code remain Coming soon.
+OmniShowcase (ICLR 2027) links to its project page, code, arXiv paper and Hugging Face Daily Papers entry. Ongoing Research lists work under review without the venue name.
 Certificate PDFs use full-resolution source scans or native PDF text, with personal identifiers removed. The MOONG slide deck contains selected technical pages.

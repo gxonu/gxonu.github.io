@@ -61,3 +61,6 @@
 /* Ongoing research uses the established publication layout and status badge. */
 #ongoing .research-status{display:inline-block;margin:10px 0 0;padding:.1rem .55rem;border-radius:6px;line-height:1.5;color:#1c46c2;background:#eef2fe;border:1px solid #c9d6fb;font-weight:600}
 #ongoing .tldr{margin-top:10px}
+
+/* News: venue and event names in the accent color */
+.news .news-venue{color:var(--accent);font-weight:600}
