@@ -1,0 +1,18 @@
+/* Type scale aligned with reference homepages (kinam0252.github.io, justin4ai.github.io), 2026-12-20.
+   Loaded last; only font sizes and line heights change, layout and colors stay as before. */
+body.version-b{font-size:15px}
+body.version-b .side-name{font-size:30px}
+body.version-b .side-role{font-size:14px;line-height:1.7}
+body.version-b .research-interests span{font-size:13px}
+body.version-b main h2{font-size:24px}
+body.version-b #about .lead{font-size:15px;line-height:1.75}
+body.version-b .news li span{font-size:14px;line-height:1.7}
+body.version-b .xp-row h3,body.version-b #education h3{font-size:15px}
+body.version-b .xp-row .role,body.version-b #education .role,body.version-b .xp-description{font-size:13px}
+body.version-b #publications h3,body.version-b #ongoing h3{font-size:16px;line-height:1.45}
+body.version-b #publications .tldr,body.version-b #ongoing .tldr{font-size:14px;line-height:1.7}
+body.version-b .award-heading strong{font-size:14px}
+body.version-b .award-event{font-size:14px;line-height:1.6}
+body.version-b .project-card h3{font-size:16px;line-height:1.45}
+body.version-b .project-summary{font-size:14px;line-height:1.7}
+body.version-b .leadership-entry h3{font-size:15px}
