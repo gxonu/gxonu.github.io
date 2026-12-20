@@ -4,3 +4,11 @@ if(toggle)toggle.addEventListener('click',()=>{
   toggle.setAttribute('aria-expanded',String(open));
   document.getElementById('xpLabel').textContent=open?'Hide details':'Show details';
 });
+
+document.querySelectorAll('.filterable').forEach(sec=>{
+  const buttons=sec.querySelectorAll('.list-filter button');
+  buttons.forEach(btn=>btn.addEventListener('click',()=>{
+    sec.dataset.view=btn.dataset.view;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  }));
+});
