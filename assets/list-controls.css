@@ -41,3 +41,7 @@ body.version-b a:not(:has(img,video,svg,picture)):not(.paper-highlight):not(.nl)
 @media(prefers-reduced-motion:reduce){body.version-b a:not(:has(img,video,svg,picture)):not(.paper-highlight):not(.nl):not(.nav-name){transition:none}}
 /* Every project thumbnail reads as the same 16:9 tile: rounded corners and a hairline edge, like the publication media */
 body.version-b .project-visual .project-image{border-radius:6px;overflow:hidden;outline:1px solid rgba(23,26,31,.08);outline-offset:-1px}
+/* Research interests: one per line, no chips, a short accent rule before each */
+body.version-b .research-interests .interest-tags{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+body.version-b .research-interests .interest-tags span{display:flex;align-items:center;gap:10px;max-width:100%;padding:0;border:0;border-radius:0;background:none;font-size:15px;line-height:1.6;font-weight:500;color:var(--ink)}
+body.version-b .research-interests .interest-tags span::before{content:"";flex:none;width:12px;height:1.5px;background:var(--accent)}
