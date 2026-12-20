@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Next-action prediction pipeline for AI coding agents</title>
+  <desc id="desc">Session input (current request, conversation and action history, workspace state) goes through context construction (label and combine fields, keep recent history, preserve current request) into a model pool of mmBERT, bge-m3 and mDeBERTa-v3. A conditional ensemble combines base predictions when confident and adds another model when uncertain. Action prediction applies class-wise score adjustment and selects the highest-scoring action, one of 14.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0C7C88"/></marker>
+    <style>
+      text{font-family:Inter,'Helvetica Neue',Arial,sans-serif;fill:#1E2B3A}
+      .panel{fill:#EBF0F4;stroke:#34495E;stroke-width:2}
+      .box{fill:#FFFFFF;stroke:#0C7C88;stroke-width:1.6}
+      .ph{font-size:25px;font-weight:700;fill:#14233A;text-anchor:middle}
+      .bt{font-size:18px;text-anchor:middle}
+      .mono{font-size:20px;font-weight:700;text-anchor:middle}
+      .note{font-size:15px;fill:#5D6470;text-anchor:middle}
+      .lab{font-size:16px;fill:#5D6470}
+      .flow{fill:none;stroke:#0C7C88;stroke-width:3;marker-end:url(#ah)}
+      .flow2{fill:none;stroke:#0C7C88;stroke-width:2.2;marker-end:url(#ah)}
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#F7F9FA"/>
+
+  <!-- Row 1 -->
+  <rect class="panel" x="48" y="48" width="364" height="290" rx="14"/>
+  <text class="ph" x="230" y="88">Session Input</text>
+  <rect class="box" x="68" y="108" width="324" height="52" rx="8"/><text class="bt" x="230" y="140">Current request</text>
+  <rect class="box" x="68" y="172" width="324" height="52" rx="8"/><text class="bt" x="230" y="204">Conversation &amp; action history</text>
+  <rect class="box" x="68" y="236" width="324" height="52" rx="8"/><text class="bt" x="230" y="268">Workspace state</text>
+
+  <path class="flow" d="M416 193 H452"/>
+
+  <rect class="panel" x="458" y="48" width="364" height="290" rx="14"/>
+  <text class="ph" x="640" y="88">Context Construction</text>
+  <rect class="box" x="478" y="108" width="324" height="52" rx="8"/><text class="bt" x="640" y="140">Label and combine fields</text>
+  <rect class="box" x="478" y="172" width="324" height="52" rx="8"/><text class="bt" x="640" y="204">Keep recent history</text>
+  <rect class="box" x="478" y="236" width="324" height="52" rx="8"/><text class="bt" x="640" y="268">Preserve current request</text>
+
+  <path class="flow" d="M826 193 H862"/>
+
+  <rect class="panel" x="868" y="48" width="364" height="290" rx="14"/>
+  <text class="ph" x="1050" y="88">Model Pool</text>
+  <rect class="box" x="918" y="108" width="264" height="52" rx="8"/><text class="mono" x="1050" y="141">mmBERT</text>
+  <rect class="box" x="918" y="172" width="264" height="52" rx="8"/><text class="mono" x="1050" y="205">bge-m3</text>
+  <rect class="box" x="918" y="236" width="264" height="52" rx="8"/><text class="mono" x="1050" y="269">mDeBERTa-v3</text>
+  <text class="note" x="1050" y="318">Complementary predictions</text>
+
+  <!-- Model Pool to Conditional Ensemble -->
+  <path class="flow" d="M1050 338 V365 H428 V386"/>
+
+  <!-- Row 2 -->
+  <rect class="panel" x="48" y="392" width="760" height="280" rx="14"/>
+  <text class="ph" x="428" y="432">Conditional Ensemble</text>
+  <rect class="box" x="80" y="468" width="150" height="68" rx="8"/><text class="bt" x="155" y="497">Base</text><text class="bt" x="155" y="519">predictions</text>
+  <path class="flow2" d="M232 502 H284"/>
+  <rect class="box" x="290" y="468" width="160" height="68" rx="8"/><text class="bt" x="370" y="497">Confidence</text><text class="bt" x="370" y="519">check</text>
+  <path class="flow2" d="M452 502 H594"/><text class="lab" x="523" y="490" text-anchor="middle">Confident</text>
+  <rect class="box" x="600" y="468" width="170" height="68" rx="8"/><text class="bt" x="685" y="497">Combine</text><text class="bt" x="685" y="519">predictions</text>
+  <path class="flow2" d="M370 538 V614 H414"/><text class="lab" x="360" y="608" text-anchor="end">Uncertain</text>
+  <rect class="box" x="420" y="580" width="160" height="68" rx="8"/><text class="bt" x="500" y="609">Additional</text><text class="bt" x="500" y="631">model</text>
+  <path class="flow2" d="M582 614 H685 V544"/>
+
+  <path class="flow" d="M812 532 H862"/>
+
+  <rect class="panel" x="868" y="392" width="364" height="280" rx="14"/>
+  <text class="ph" x="1050" y="432">Action Prediction</text>
+  <rect class="box" x="888" y="456" width="324" height="52" rx="8"/><text class="bt" x="1050" y="488">Class-wise score adjustment</text>
+  <rect class="box" x="888" y="520" width="324" height="52" rx="8"/><text class="bt" x="1050" y="552">Select highest-scoring action</text>
+  <rect x="888" y="588" width="324" height="58" rx="8" fill="#0C7C88"/><text x="1050" y="625" text-anchor="middle" style="font-size:22px;font-weight:700;fill:#FFFFFF">1 of 14 actions</text>
+</svg>

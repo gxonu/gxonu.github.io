@@ -30,10 +30,14 @@ body.version-b .project-visual .project-image img,body.version-b .project-visual
 /* Evidence links as text (Code / Slides / Certificate), in the nav-link type */
 .text-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:8px 0 0;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.02em;line-height:1.6;color:var(--muted)}
 .text-links a{position:relative;color:var(--accent);text-decoration:none}
-.text-links a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;opacity:.3;transition:opacity .15s ease}
 .text-links a:hover{text-decoration:none}
-.text-links a:hover::after{opacity:1}
 .text-links .sep{color:var(--faint)}
 .text-links .links-label{color:var(--muted)}
 #publications .text-links{margin-top:10px}
 .award-main .text-links{margin-top:5px}
+/* Every text link: no underline at rest, the nav gradient underline slides in on hover */
+body.version-b a:not(:has(img,video,svg,picture)):not(.paper-highlight):not(.nl):not(.nav-name){text-decoration:none;background-image:linear-gradient(90deg,var(--noise),var(--accent));background-repeat:no-repeat;background-position:0 100%;background-size:0 1.5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .22s ease,color .15s ease}
+body.version-b a:not(:has(img,video,svg,picture)):not(.paper-highlight):not(.nl):not(.nav-name):hover,body.version-b a:not(:has(img,video,svg,picture)):not(.paper-highlight):not(.nl):not(.nav-name):focus-visible{text-decoration:none;background-size:100% 1.5px}
+@media(prefers-reduced-motion:reduce){body.version-b a:not(:has(img,video,svg,picture)):not(.paper-highlight):not(.nl):not(.nav-name){transition:none}}
+/* Every project thumbnail reads as the same 16:9 tile: rounded corners and a hairline edge, like the publication media */
+body.version-b .project-visual .project-image{border-radius:6px;overflow:hidden;outline:1px solid rgba(23,26,31,.08);outline-offset:-1px}
