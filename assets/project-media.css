@@ -1,2 +1,4 @@
 /* Project thumbnails that are short result videos (autoplay, muted, loop), sized like image thumbnails. */
 .project-image video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:210px;object-fit:contain;background:#fff}
+/* Small image credit line under a project card (licence attribution). */
+.project-credit{margin:8px 0 0;font-size:11px;line-height:1.5;color:var(--muted,#5d6470)}
